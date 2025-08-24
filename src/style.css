@@ -399,6 +399,94 @@ button:focus {
 }
 
 /* --------- */
+/* Email Contact */
+/* --------- */
+.email-contact-container {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding-top: 20px !important;
+}
+
+.email-display {
+  display: flex !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 2px solid rgba(200, 137, 230, 0.637) !important;
+  border-radius: 25px !important;
+  padding: 15px 25px !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 8px 32px rgba(89, 4, 168, 0.2) !important;
+  transition: all 0.3s ease !important;
+  max-width: 400px !important;
+  width: 100% !important;
+}
+
+.email-display:hover {
+  border-color: rgba(197, 115, 230, 0.883) !important;
+  box-shadow: 0 12px 40px rgba(89, 4, 168, 0.3) !important;
+  transform: translateY(-2px) !important;
+}
+
+.email-text {
+  color: white !important;
+  font-size: 1.1em !important;
+  font-weight: 500 !important;
+  margin-right: 15px !important;
+  flex: 1 !important;
+  text-align: center !important;
+}
+
+.copy-btn {
+  background: linear-gradient(135deg, #623686, #87209e) !important;
+  border: none !important;
+  border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  color: white !important;
+  box-shadow: 0 4px 15px rgba(99, 54, 134, 0.3) !important;
+}
+
+.copy-btn:hover {
+  background: linear-gradient(135deg, #6d20c5d7, #9a2bb8) !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 6px 20px rgba(99, 54, 134, 0.4) !important;
+}
+
+.copy-btn:active {
+  transform: scale(0.95) !important;
+}
+
+.copy-btn svg {
+  transition: all 0.3s ease !important;
+}
+
+.copy-btn:hover svg {
+  transform: scale(1.1) !important;
+}
+
+@media (max-width: 767px) {
+  .email-display {
+    padding: 12px 20px !important;
+    max-width: 320px !important;
+  }
+
+  .email-text {
+    font-size: 1em !important;
+  }
+
+  .copy-btn {
+    width: 35px !important;
+    height: 35px !important;
+  }
+}
+
+/* --------- */
 /* Footer */
 /* --------- */
 .footer {
@@ -447,30 +535,57 @@ button:focus {
 .project-section {
   position: relative !important;
   padding-top: 150px !important;
-  padding-bottom: 30px !important;
+  padding-bottom: 80px !important;
   background-image: var(--section-background-color) !important;
 }
 
 .project-card {
-  padding-top: 50px !important;
-  padding-bottom: 50px !important;
-  padding-left: 25px !important;
-  padding-right: 25px !important;
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+  padding-left: 15px !important;
+  padding-right: 15px !important;
   height: auto !important;
+  margin-bottom: 30px !important;
 }
 
 .project-card-view {
-  box-shadow: 0 4px 5px 3px rgba(119, 53, 136, 0.459) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 2px solid rgba(200, 137, 230, 0.3) !important;
+  border-radius: 20px !important;
   color: white !important;
-  background-color: transparent !important;
-  opacity: 0.9 !important;
-  transition: all 0.5s ease 0s !important;
+  transition: all 0.4s ease !important;
   height: 100% !important;
-}
-.project-card-view:hover {
-  transform: scale(1.02) !important;
+  padding: 25px !important;
+  box-shadow: 0 8px 32px rgba(89, 4, 168, 0.2) !important;
+  position: relative !important;
   overflow: hidden !important;
-  box-shadow: 0 4px 4px 5px rgba(129, 72, 144, 0.561) !important;
+}
+
+.project-card-view::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 137, 230, 0.2),
+    transparent
+  ) !important;
+  transition: left 0.5s !important;
+}
+
+.project-card-view:hover::before {
+  left: 100% !important;
+}
+
+.project-card-view:hover {
+  transform: translateY(-10px) !important;
+  border-color: rgba(200, 137, 230, 0.8) !important;
+  box-shadow: 0 15px 40px rgba(89, 4, 168, 0.4) !important;
 }
 
 .blog-card {
@@ -505,9 +620,18 @@ button:focus {
 }
 
 .card-img-top {
-  padding: 20px !important;
-  opacity: 0.8 !important;
-  border-radius: 10px !important;
+  padding: 15px !important;
+  opacity: 0.9 !important;
+  border-radius: 15px !important;
+  transition: all 0.3s ease !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(200, 137, 230, 0.2) !important;
+}
+
+.card-img-top:hover {
+  opacity: 1 !important;
+  transform: scale(1.05) !important;
+  border-color: rgba(200, 137, 230, 0.5) !important;
 }
 
 .blog-img {
@@ -518,24 +642,70 @@ button:focus {
 
 .btn-primary {
   color: #fff !important;
-  background-color: #623686 !important;
-  border-color: #623686 !important;
+  background: linear-gradient(135deg, #623686, #87209e) !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 10px 25px !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 15px rgba(99, 54, 134, 0.3) !important;
 }
 
 .btn-primary:hover {
   color: #fff !important;
-  background-color: #6d20c5d7 !important;
-  border-color: #6d20c5d7 !important;
+  background: linear-gradient(135deg, #6d20c5d7, #9a2bb8) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(99, 54, 134, 0.4) !important;
 }
 .btn:focus {
   outline: none !important;
   box-shadow: none !important;
 }
+
+@media (max-width: 767px) {
+  .project-card {
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .project-card-view {
+    padding: 20px !important;
+    border-radius: 15px !important;
+  }
+
+  .project-heading {
+    font-size: 2em !important;
+  }
+
+  .project-section p {
+    font-size: 1em !important;
+    margin-bottom: 30px !important;
+  }
+
+  .card-img-top {
+    padding: 10px !important;
+  }
+}
 .project-heading {
   color: white !important;
-  font-size: 2.3em !important;
-  font-weight: 500 !important;
+  font-size: 2.5em !important;
+  font-weight: 600 !important;
   padding-top: 10px !important;
+  text-align: center !important;
+  margin-bottom: 20px !important;
+  text-shadow: 0 0 20px rgba(200, 137, 230, 0.5) !important;
+}
+
+.project-section p {
+  text-align: center !important;
+  font-size: 1.1em !important;
+  margin-bottom: 50px !important;
+  color: #e0e0e0 !important;
+  max-width: 600px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 /* --------- */
@@ -598,6 +768,153 @@ button:focus {
     padding-top: 0 !important;
   }
 }
+/* --------- */
+/* Experience */
+/* --------- */
+
+.experience-section {
+  position: relative !important;
+  padding-top: 150px !important;
+  padding-bottom: 30px !important;
+  background-image: var(--section-background-color) !important;
+  color: white !important;
+}
+
+.experience-card {
+  border: none !important;
+  color: white !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 8px 32px rgba(89, 4, 168, 0.2) !important;
+  transition: all 0.3s ease !important;
+  margin-bottom: 20px !important;
+}
+
+.experience-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 12px 40px rgba(89, 4, 168, 0.3) !important;
+  border: 2px solid rgba(200, 137, 230, 0.637) !important;
+}
+
+.experience-header {
+  margin-bottom: 20px !important;
+}
+
+.experience-title {
+  color: var(--imp-text-color) !important;
+  font-size: 1.5em !important;
+  font-weight: 600 !important;
+  margin-bottom: 10px !important;
+}
+
+.experience-company {
+  display: flex !important;
+  align-items: center !important;
+  font-size: 1.1em !important;
+  color: #e0e0e0 !important;
+  margin-bottom: 15px !important;
+}
+
+.experience-icon {
+  margin-right: 8px !important;
+  color: var(--imp-text-color) !important;
+  font-size: 1.1em !important;
+}
+
+.experience-details {
+  margin-bottom: 20px !important;
+}
+
+.experience-info {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 20px !important;
+}
+
+.experience-item {
+  display: flex !important;
+  align-items: center !important;
+  font-size: 0.95em !important;
+  color: #d0d0d0 !important;
+}
+
+.experience-description {
+  margin-bottom: 20px !important;
+}
+
+.experience-description h5 {
+  color: var(--imp-text-color) !important;
+  font-size: 1.1em !important;
+  margin-bottom: 10px !important;
+  font-weight: 600 !important;
+}
+
+.experience-description ul {
+  padding-left: 20px !important;
+  margin-bottom: 0 !important;
+}
+
+.experience-description li {
+  color: #e0e0e0 !important;
+  margin-bottom: 8px !important;
+  line-height: 1.6 !important;
+}
+
+.experience-technologies {
+  margin-top: 20px !important;
+}
+
+.experience-technologies h5 {
+  color: var(--imp-text-color) !important;
+  font-size: 1.1em !important;
+  margin-bottom: 15px !important;
+  font-weight: 600 !important;
+}
+
+.tech-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+.tech-tag {
+  background: linear-gradient(135deg, #623686, #87209e) !important;
+  color: white !important;
+  padding: 6px 12px !important;
+  border-radius: 20px !important;
+  font-size: 0.85em !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease !important;
+  border: 1px solid rgba(200, 137, 230, 0.3) !important;
+}
+
+.tech-tag:hover {
+  background: linear-gradient(135deg, #6d20c5d7, #9a2bb8) !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 4px 15px rgba(99, 54, 134, 0.3) !important;
+}
+
+@media (max-width: 767px) {
+  .experience-info {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .experience-title {
+    font-size: 1.3em !important;
+  }
+
+  .tech-tags {
+    gap: 8px !important;
+  }
+
+  .tech-tag {
+    font-size: 0.8em !important;
+    padding: 5px 10px !important;
+  }
+}
+
 /* --------- */
 /* Resume */
 /* --------- */
